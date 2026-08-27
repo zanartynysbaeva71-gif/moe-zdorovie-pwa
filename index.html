@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1267c7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Личный журнал измерений и напоминаний">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Моё здоровье</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar"><div><h1>Моё здоровье</h1><p>Личный журнал измерений</p></div><button id="installBtn" class="button outline hidden">Установить</button></header>
+
+    <section id="homeView" class="view active" aria-labelledby="homeTitle">
+      <h2 id="homeTitle" class="sr-only">Главная</h2>
+      <button class="button primary big" data-nav="entry">Записать измерение</button>
+      <article class="card reminder-card"><h2>Ближайшее напоминание</h2><p id="nextReminder" class="large-text">Загрузка…</p><p id="scheduleSummary">Ежедневные напоминания доступны в настройках.</p></article>
+      <section><div class="section-heading"><h2>Последние записи</h2><button class="text-button" data-nav="history">Вся история</button></div><div id="recentEntries" class="entries"><p class="muted">Записей пока нет.</p></div></section>
+      <div class="action-grid"><button class="button secondary" data-nav="history">История</button><button class="button secondary" data-nav="settings">Настройки</button></div>
+      <p class="notice">Приложение ведёт журнал и напоминает о событиях. Оно не является медицинским прибором.</p>
+    </section>
+
+    <section id="entryView" class="view" aria-labelledby="entryTitle">
+      <button class="back" data-nav="home">← Главная</button><h2 id="entryTitle">Записать измерение</h2>
+      <form id="entryForm" class="form" novalidate>
+        <input id="entryId" type="hidden"><label>Верхнее давление<input id="systolic" type="number" min="1" inputmode="numeric" required placeholder="Например, 120"></label>
+        <label>Нижнее давление<input id="diastolic" type="number" min="1" inputmode="numeric" required placeholder="Например, 80"></label>
+        <label>Пульс<input id="pulse" type="number" min="1" inputmode="numeric" required placeholder="Например, 70"></label>
+        <label>Дата<input id="entryDate" type="date" required></label><label>Время<input id="entryTime" type="time" required></label>
+        <p id="formError" class="error" role="alert"></p><button class="button primary" type="submit">Сохранить</button>
+      </form>
+    </section>
+
+    <section id="historyView" class="view" aria-labelledby="historyTitle">
+      <button class="back" data-nav="home">← Главная</button><h2 id="historyTitle">История измерений</h2>
+      <div class="filters"><label>С даты<input id="fromDate" type="date"></label><label>По дату<input id="toDate" type="date"></label><button id="clearFilter" class="button outline">Сбросить</button></div>
+      <button id="exportBtn" class="button secondary">Экспорт данных (CSV)</button><div id="historyEntries" class="entries history"></div>
+    </section>
+
+    <section id="settingsView" class="view" aria-labelledby="settingsTitle">
+      <button class="back" data-nav="home">← Главная</button><h2 id="settingsTitle">Настройки</h2>
+      <article class="card"><h3>Напоминания</h3><p>Чтобы получать уведомления, разрешите их в браузере. На Android надёжнее установить приложение на главный экран.</p><button id="notificationBtn" class="button secondary">Включить уведомления</button><p id="notificationStatus" class="muted"></p></article>
+      <div id="remindersList" class="reminders-list"></div>
+      <article class="card"><h3>Ваши данные</h3><p>Данные хранятся только на этом устройстве и никуда не отправляются.</p><button id="exportSettingsBtn" class="button secondary">Экспортировать данные</button><label class="button outline file-button">Импортировать данные<input id="importInput" type="file" accept=".json,application/json"></label><button id="deleteAllBtn" class="button danger">Удалить все данные</button></article>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="confirmDialog"><form method="dialog"><h2>Удалить запись?</h2><p id="confirmText">Это действие нельзя отменить.</p><div class="dialog-actions"><button value="cancel" class="button outline">Отмена</button><button id="confirmAction" value="confirm" class="button danger">Удалить</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
